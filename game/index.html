@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flipfall Mines — a gravity-flip voxel sandbox</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #0b0e16; font-family: "Trebuchet MS", Verdana, sans-serif; }
+  #game { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+  .overlay { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #fff; text-align: center; background: rgba(8,10,18,.45); }
+  .overlay h1 { font-size: 54px; margin: 0 0 6px; letter-spacing: 2px; text-shadow: 0 4px 0 #2b4d1e, 0 8px 24px rgba(0,0,0,.6); }
+  .overlay h1 span { color: #7ee787; }
+  .overlay p { max-width: 560px; line-height: 1.5; margin: 6px 20px; font-size: 16px; text-shadow: 0 2px 6px rgba(0,0,0,.8); }
+  .overlay .keys { font-size: 14px; opacity: .92; }
+  .overlay .keys b { background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.35); border-radius: 5px; padding: 1px 7px; }
+  #startBtn { margin-top: 18px; font-size: 20px; padding: 12px 34px; border: 0; border-radius: 8px; background: #58b03c; color: #fff; cursor: pointer; box-shadow: 0 4px 0 #35702a; }
+  #startBtn:hover { background: #66c449; }
+  #hud { position: fixed; inset: 0; pointer-events: none; color: #fff; }
+  #cross { position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); font-size: 22px; opacity: .9; text-shadow: 0 0 4px #000; }
+  #topbar { position: absolute; top: 12px; left: 50%; transform: translateX(-50%); display: flex; gap: 18px; font-size: 17px; font-weight: bold; text-shadow: 0 2px 5px rgba(0,0,0,.75); }
+  #grav { color: #ffd75e; }
+  #hotbar { position: absolute; bottom: 14px; left: 50%; transform: translateX(-50%); display: flex; gap: 5px; }
+  .slot { width: 52px; height: 52px; border: 3px solid rgba(255,255,255,.35); border-radius: 7px; background: rgba(0,0,0,.35); display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 11px; text-shadow: 0 1px 3px #000; }
+  .slot.sel { border-color: #fff; background: rgba(255,255,255,.18); }
+  .slot .sw { width: 22px; height: 22px; border-radius: 4px; margin-bottom: 2px; border: 1px solid rgba(0,0,0,.5); }
+  #msg { position: absolute; bottom: 84px; left: 50%; transform: translateX(-50%); font-size: 16px; font-weight: bold; text-shadow: 0 2px 5px rgba(0,0,0,.8); }
+  #help { position: absolute; right: 12px; bottom: 12px; font-size: 12px; text-align: right; opacity: .85; text-shadow: 0 1px 3px #000; line-height: 1.5; }
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+<canvas id="game" aria-label="Flipfall Mines: a first-person voxel sandbox where you flip gravity to mine sky islands"></canvas>
+
+<div id="title" class="overlay">
+  <h1>FLIPFALL <span>MINES</span></h1>
+  <p>A voxel sandbox with one twist: <b>gravity is yours to flip</b>. Mine the deep stone for gems, then flip the world and fall <i>up</i> to the sky islands to claim the rest. Collect <b>8 gems</b> to win — but at night, the shades come out.</p>
+  <p class="keys"><b>W A S D</b> move &nbsp; <b>Space</b> jump &nbsp; <b>G</b> flip gravity &nbsp; <b>Mouse</b> look<br>
+  <b>Left click</b> mine &nbsp; <b>Right click</b> place &nbsp; <b>1–7</b> choose block &nbsp; <b>Shift</b> sprint</p>
+  <button id="startBtn">Click to play</button>
+</div>
+
+<div id="win" class="overlay hidden">
+  <h1>YOU <span>WIN!</span></h1>
+  <p id="winStats">8 gems collected.</p>
+  <p class="keys">Press <b>R</b> to play again on a fresh world.</p>
+</div>
+
+<div id="hud" class="hidden">
+  <div id="cross">+</div>
+  <div id="topbar"><span id="gems">◆ 0 / 8</span><span id="hearts">♥♥♥</span><span id="clock">☀ Day</span><span id="grav">▼ Gravity down</span><span id="timer">0:00</span></div>
+  <div id="msg"></div>
+  <div id="hotbar"></div>
+  <div id="help">G flip gravity · LMB mine · RMB place<br>1–7 blocks · Shift sprint · R restart</div>
+</div>
+
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
